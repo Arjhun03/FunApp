@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <section class="content">
+      <h2 id="content-heading" class="content-heading" hidden></h2>
+      <div id="content-body" class="content-body">
+        <p class="placeholder"><span id="intro-text">Choose an action to get started.</span><span class="intro-cursor" aria-hidden="true"></span></p>
+      </div>
+      <div id="riddle-answer" class="riddle-answer" hidden></div>
+    </section>
+
+    <section class="sidebar">
+      <h2>Actions</h2>
+      <button onclick="showMeme()">Show a Meme</button>
+      <button onclick="showJoke()">Tell Me a Joke</button>
+      <button onclick="showQuote()">Random Quote</button>
+      <button onclick="showRiddle()">Riddle me</button>
+      <button class="reveal-btn" onclick="revealAnswers()">Reveal Riddle Answer</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

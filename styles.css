@@ -1,0 +1,225 @@
+:root {
+  --bg: #f0f4f8;
+  --card: #ffffff;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --accent: #0ea5e9;
+  --glass: rgba(255, 255, 255, 0.7);
+  --heading: #0f172a;
+  --border: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: linear-gradient(160deg, var(--bg) 0%, #e0e7ff 100%);
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+main {
+  max-width: 960px;
+  margin: 40px auto;
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 0 20px;
+}
+
+.content {
+  flex: 1;
+  min-height: 360px;
+  background: var(--card);
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.content-heading {
+  margin: 0 0 16px 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  width: 100%;
+  text-align: left;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.content-body {
+  width: 100%;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--heading);
+}
+
+.content-body .placeholder {
+  color: var(--muted);
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  min-height: 1.5em;
+}
+
+#intro-text {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+#intro-text.intro-visible {
+  opacity: 1;
+}
+
+.intro-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.1em;
+  background: var(--primary);
+  margin-left: 2px;
+  border-radius: 1px;
+  animation: intro-blink 1s step-end infinite;
+  vertical-align: -0.2em;
+}
+
+@keyframes intro-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+.content-body p {
+  margin: 0;
+}
+
+.content-body .riddle-question {
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--heading);
+}
+
+.riddle-answer {
+  width: 100%;
+  margin-top: 20px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-radius: 10px;
+  border-left: 4px solid var(--primary);
+  font-weight: 600;
+  color: var(--heading);
+  text-align: left;
+}
+
+.content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+  margin: 0 auto;
+}
+
+.content blockquote {
+  font-style: italic;
+  color: var(--heading);
+  margin: 0 0 8px 0;
+  font-size: 1.15rem;
+}
+
+.content cite {
+  display: block;
+  font-style: normal;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+  border: 1px solid var(--border);
+}
+
+.sidebar h2 {
+  margin: 0 0 16px 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.sidebar button {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  margin: 8px 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+}
+
+.sidebar button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.sidebar button:active {
+  transform: translateY(0);
+}
+
+.sidebar .reveal-btn {
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  box-shadow: none;
+  margin-top: 12px;
+}
+
+.sidebar .reveal-btn:hover {
+  background: rgba(37, 99, 235, 0.08);
+}
+
+@media (max-width: 780px) {
+  main {
+    flex-direction: column;
+    gap: 20px;
+    padding: 0 16px;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .content {
+    min-height: 320px;
+    padding: 24px;
+  }
+}
